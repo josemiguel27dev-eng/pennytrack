@@ -36,35 +36,39 @@ if ($isBudgetExceeded) {
     <main>
         <h2>Dashboard</h2>
         <p>Here's an overview of your finances.</p>
-    
-        <section>
-            <h3>Monthly Budget</h3>
-            <p>₱<?php echo number_format($monthlyBudget, 2); ?></p>
-        </section>
 
-        <section>
-            <h3>Total Expenses</h3>
-            <p>₱<?php echo number_format($totalExpenses, 2); ?></p>
-        </section>
+        <div class ="summary-grid">
+            <section>
+                <h3>Monthly Budget</h3>
+                <p>₱<?php echo number_format($monthlyBudget, 2); ?></p>
+            </section>
 
-        <section>
-            <h3>Remaining Budget</h3>
-            <p>₱<?php echo number_format($remainingBudget, 2); ?></p>
-        </section>
+            <section>
+                <h3>Total Expenses</h3>
+                <p>₱<?php echo number_format($totalExpenses, 2); ?></p>
+            </section>
 
-        <section>
-            <h3>Budget Status</h3>
-            <p><?php echo $budgetStatus; ?></p>
-        </section>
+            <section>
+                <h3>Remaining Budget</h3>
+                <p>₱<?php echo number_format($remainingBudget, 2); ?></p>
+            </section>
 
-        <section>
-            <h3>Budget Usage</h3>
-            <p><?php echo number_format($budgetUsage, 1); ?>%</p>
+            <section>
+                <h3>Budget Status</h3>
+                <p class="budget-status <?php echo strtolower(str_replace(' ', '-', $budgetStatus)); ?>">
+                    <?php echo $budgetStatus; ?>
+                </p>
+            </section>
 
-            <div class="progress-bar">
-                <div class="progress" style="width: <?php echo $budgetUsage; ?>%;"></div>
-            </div>
-        </section>
+            <section>
+                <h3>Budget Usage</h3>
+                <p><?php echo number_format($budgetUsage, 1); ?>%</p>
+
+                <div class="progress-bar">
+                    <div class="progress" style="width: <?php echo $budgetUsage; ?>%;"></div>
+                </div>
+            </section>
+        </div>
     </main>
 
     
